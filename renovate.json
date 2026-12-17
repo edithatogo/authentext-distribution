@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>edithatogo/renovate-config"
+  ],
+  "includePaths": [
+    ".github/workflows/**",
+    ".pre-commit-config.yaml"
+  ],
+  "pre-commit": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Require reviewed repository maintenance updates",
+      "matchPackageNames": [
+        "*"
+      ],
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
+      "description": "Require reviewed lock file maintenance",
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "automerge": false,
+      "platformAutomerge": false
+    }
+  ]
+}
